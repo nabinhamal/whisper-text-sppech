@@ -1,50 +1,84 @@
-# Welcome to your Expo app 👋
+# 🎙️ Whisper Engine
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Whisper Engine** is a high-performance, privacy-focused voice transcription application built with **React Native** and **Expo**. It leverages OpenAI's **Whisper** model for state-of-the-art, on-device speech-to-text processing, ensuring your audio never leaves your device.
 
-## Get started
+![Whisper Engine Preview](https://raw.githubusercontent.com/nabinhamal/whisper-text-sppech/main/assets/preview.png)
 
-1. Install dependencies
+## ✨ Features
 
+- 🚀 **Real-time Transcription**: See your words appear instantly as you speak.
+- 🔒 **Privacy First**: All processing happens locally on your device. No cloud, no data harvesting.
+- 📦 **Model Library**: Choose from various model sizes (Tiny, Base, Small, Large) depending on your device's capabilities and accuracy needs.
+- 📊 **Live Waveform**: Interactive visual feedback while recording.
+- 🧠 **Smart Model Management**: One-tap downloads and easy deletion to manage your device storage.
+- 🎨 **Modern Bento UI**: A sleek, card-based interface with dark mode support.
+- 📳 **Haptic Feedback**: Meaningful physical sensations for a premium feel.
+- 🛠️ **Demo Mode**: Test the engine with sample audio files instantly.
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Expo](https://expo.dev) & [React Native](https://reactnative.dev)
+- **Engine**: [whisper.rn](https://github.com/rn-whisper/whisper.rn) (Powered by whisper.cpp)
+- **Styling**: [NativeWind](https://www.nativewind.dev) & [Tailwind CSS](https://tailwindcss.com)
+- **Animations**: [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/)
+- **Haptics**: [expo-haptics](https://docs.expo.dev/versions/latest/sdk/haptics/)
+- **Icons**: [SF Symbols](https://developer.apple.com/sf-symbols/) (via expo-symbols)
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org) (v18+)
+- [Expo Go](https://expo.dev/client) or a custom [Development Build](https://docs.expo.dev/develop/development-builds/introduction/)
+- iOS (v13+) or Android (v7+)
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/nabinhamal/whisper-text-sppech.git
+   cd whisper
+   ```
+
+2. **Install dependencies:**
    ```bash
    npm install
    ```
 
-2. Start the app
-
+3. **Start the development server:**
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+> [!IMPORTANT]
+> Since this project uses native modules for Whisper processing, you **must** use a development build. Run `npx expo run:ios` or `npx expo run:android` to build the app for your device/simulator.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 📚 Model Guide
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Whsiper Engine supports several model variants:
 
-## Get a fresh project
+| Model | Size | Best For |
+| :--- | :--- | :--- |
+| **Tiny** | ~75MB | Fast, lightweight transcription on older devices. |
+| **Base** | ~140MB | Good balance of speed and accuracy. |
+| **Small** | ~480MB | Higher accuracy, great for clear recordings. |
+| **Large V3 Turbo** | ~1.5GB | State-of-the-art accuracy, multilingual support. |
 
-When you're ready, run:
+## 🏗️ Architecture
 
-```bash
-npm run reset-project
-```
+- **`app/`**: Expo Router file-based navigation.
+- **`components/`**: Reusable UI components including the Waveform Visualizer and Recording Controls.
+- **`hooks/`**: Custom hooks for Whisper context and state management.
+- **`constants/`**: Theme colors, model IDs, and configuration.
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🤝 Contributing
 
-## Learn more
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-To learn more about developing your project with Expo, look at the following resources:
+## 📄 License
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Built with ❤️ by [Nabin Hamal](https://github.com/nabinhamal)

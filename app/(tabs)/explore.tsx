@@ -1,112 +1,186 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { Collapsible } from '@/components/ui/collapsible';
-import { ExternalLink } from '@/components/external-link';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
+import React from 'react';
+import { StyleSheet, ScrollView, View, Linking, Platform } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Fonts } from '@/constants/theme';
+import { Colors } from '@/constants/theme';
+import { useColorScheme } from '@/hooks/use-color-scheme';
+import ParallaxScrollView from '@/components/parallax-scroll-view';
 
-export default function TabTwoScreen() {
+export default function ExploreScreen() {
+  const colorScheme = useColorScheme() ?? 'light';
+  const themeColors = Colors[colorScheme];
+
   return (
     <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
+      headerBackgroundColor={{ light: '#0A84FF', dark: '#004080' }}
       headerImage={
         <IconSymbol
           size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
+          color="rgba(255,255,255,0.2)"
+          name="waveform.circle.fill"
           style={styles.headerImage}
         />
       }>
       <ThemedView style={styles.titleContainer}>
-        <ThemedText
-          type="title"
-          style={{
-            fontFamily: Fonts.rounded,
-          }}>
-          Explore
+        <ThemedText type="title">Insights</ThemedText>
+      </ThemedView>
+
+      <ThemedView style={styles.section}>
+        <ThemedText type="subtitle">What is Whisper?</ThemedText>
+        <ThemedText style={styles.bodyText}>
+          Whisper is an automatic speech recognition (ASR) system trained by OpenAI. 
+          This app runs Whisper <ThemedText type="defaultSemiBold">entirely on-device</ThemedText>, 
+          meaning your audio never leaves your phone, ensuring 100% privacy.
         </ThemedText>
       </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
+
+      <View style={styles.modelGrid}>
+        <FeatureCard 
+          icon="cpu" 
+          title="Fast Execution" 
+          description="Optimized for mobile hardware using CoreML and Accelerate."
         />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
+        <FeatureCard 
+          icon="lock.fill" 
+          title="Private" 
+          description="Offline processing ensures your data is always secure."
+        />
+      </View>
+
+      <ThemedView style={styles.section}>
+        <ThemedText type="subtitle">Choosing a Model</ThemedText>
+        
+        <ModelInfo 
+          name="Tiny" 
+          size="~75MB" 
+          bestFor="Fastest, English-only simple tasks."
+        />
+        <ModelInfo 
+          name="Base" 
+          size="~145MB" 
+          bestFor="Balance of speed and accuracy/multi-lingual."
+        />
+        <ModelInfo 
+          name="Small" 
+          size="~480MB" 
+          bestFor="High accuracy for complex vocabulary."
+        />
+        <ModelInfo 
+          name="Large-V3" 
+          size="~1.5GB" 
+          bestFor="Near-human accuracy (requires 8GB+ RAM)."
+        />
+      </ThemedView>
+
+      <ThemedView style={styles.section}>
+        <ThemedText type="subtitle">Developer Resources</ThemedText>
+        <TouchableOpacity 
+          style={styles.linkRow} 
+          onPress={() => Linking.openURL('https://github.com/ggerganov/whisper.cpp')}
+        >
+          <IconSymbol name="link" size={16} color={themeColors.tint} />
+          <ThemedText type="link">whisper.cpp repository</ThemedText>
+        </TouchableOpacity>
+        <TouchableOpacity 
+          style={styles.linkRow} 
+          onPress={() => Linking.openURL('https://github.com/Sidi-Ahed/whisper.rn')}
+        >
+          <IconSymbol name="link" size={16} color={themeColors.tint} />
+          <ThemedText type="link">whisper.rn documentation</ThemedText>
+        </TouchableOpacity>
+      </ThemedView>
     </ParallaxScrollView>
   );
 }
 
+function FeatureCard({ icon, title, description }: { icon: string, title: string, description: string }) {
+  return (
+    <ThemedView style={styles.featureCard}>
+      <IconSymbol name={icon as any} size={24} color="#0A84FF" />
+      <ThemedText style={styles.featureTitle}>{title}</ThemedText>
+      <ThemedText style={styles.featureDesc}>{description}</ThemedText>
+    </ThemedView>
+  );
+}
+
+function ModelInfo({ name, size, bestFor }: { name: string, size: string, bestFor: string }) {
+  return (
+    <View style={styles.modelInfoRow}>
+      <View style={styles.modelHeader}>
+        <ThemedText type="defaultSemiBold">{name}</ThemedText>
+        <ThemedText style={styles.modelSize}>{size}</ThemedText>
+      </View>
+      <ThemedText style={styles.modelDesc}>{bestFor}</ThemedText>
+    </View>
+  );
+}
+
+import { TouchableOpacity } from 'react-native';
+
 const styles = StyleSheet.create({
   headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
+    bottom: -60,
+    left: -40,
     position: 'absolute',
   },
   titleContainer: {
+    paddingBottom: 16,
+  },
+  section: {
+    marginBottom: 32,
+    gap: 12,
+  },
+  bodyText: {
+    lineHeight: 24,
+    opacity: 0.8,
+  },
+  modelGrid: {
     flexDirection: 'row',
-    gap: 8,
+    gap: 12,
+    marginBottom: 32,
+  },
+  featureCard: {
+    flex: 1,
+    padding: 16,
+    borderRadius: 20,
+    backgroundColor: 'rgba(10, 132, 255, 0.05)',
+    borderWidth: 1,
+    borderColor: 'rgba(10, 132, 255, 0.1)',
+  },
+  featureTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    marginTop: 12,
+    marginBottom: 4,
+  },
+  featureDesc: {
+    fontSize: 13,
+    opacity: 0.6,
+    lineHeight: 18,
+  },
+  modelInfoRow: {
+    paddingVertical: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: 'rgba(0,0,0,0.1)',
+  },
+  modelHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 4,
+  },
+  modelSize: {
+    fontSize: 12,
+    opacity: 0.5,
+  },
+  modelDesc: {
+    fontSize: 14,
+    opacity: 0.7,
+  },
+  linkRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 8,
   },
 });
